@@ -20,7 +20,7 @@ public class Login {
 
     public void navigateToLoginPage() {
         if (!this.driver.getCurrentUrl().equals(this.url)) {
-            this.driver.get(this.url);
+            driver.get(this.url);
         }
     }
 
@@ -56,7 +56,7 @@ public class Login {
         try {
             // Find the username label (present on the top right of the page)
             WebElement username_label;
-             username_label = this.driver.findElement(By.id("username-text"));
+             username_label = this.driver.findElement(By.className("username-text"));
             return username_label.getText().equals(Username);
         } catch (Exception e) {
             return false;
