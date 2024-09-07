@@ -20,7 +20,7 @@ public class Login {
 
     public void navigateToLoginPage() {
         if (!this.driver.getCurrentUrl().equals(this.url)) {
-            driver.get(this.url);
+            this.driver.get(this.url);
         }
     }
 
