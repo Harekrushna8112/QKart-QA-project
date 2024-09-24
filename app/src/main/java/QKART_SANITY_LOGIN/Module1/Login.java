@@ -47,7 +47,12 @@ public class Login {
         login_button.click();
 
         // Wait for Login action to complete
-        Thread.sleep(5000);
+        // Thread.sleep(5000);
+
+        FluentWait<WebDriver> fluentWait = new FluentWait<WebDriver>(driver);
+        fluentWait.withTimeout(Duration.ofSeconds(30));
+        fluentWait.pollingEvery(Duration.ofMillis(250));
+        fluentWait.until(ExpectedConditions.invisibilityOf(login_button));
 
         return this.VerifyUserLoggedIn(Username);
     }

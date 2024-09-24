@@ -51,7 +51,13 @@ public class Home {
             WebElement searchBox = driver.findElement(By.xpath("(//input[@name='search'])[1]"));
             searchBox.clear();
             searchBox.sendKeys(product);
-            Thread.sleep(3000);
+            // Thread.sleep(3000);
+            WebDriverWait webDriverWait=new WebDriverWait(driver,8 );
+            webDriverWait.until(ExpectedConditions.or(
+                ExpectedConditions.visibilityOfElementLocated(
+                    By.xpath("//h4[text()=' No products found ']")),
+                ExpectedConditions.visibilityOfElementLocated(
+                    By.xpath("//div[@class='MuiCardContent-root css-1qw96cp']"))));
             return true;
 
 
@@ -181,14 +187,27 @@ public class Home {
                         WebElement actualQuntity = parentElemnt.findElement(By.xpath("./div[2]/div[1]/div"));
                         String actualQuntitytext = actualQuntity.getText();
                         int actualQntity = Integer.parseInt(actualQuntitytext);
+                        WebDriverWait webDriverWait=new WebDriverWait(driver,8 );
                         if(quantity>actualQntity){
                             WebElement plusbtn = parentElemnt.findElement(By.xpath("./div[2]/div[1]/button[2]"));
                             plusbtn.click();
-                            Thread.sleep(5000);
+                            // Thread.sleep(5000);
+
+                            webDriverWait.until(ExpectedConditions.textToBePresentInElement(
+                                parentElemnt.findElement(By.xpath("./div[2]/div[1]/div")),
+                                String.valueOf(actualQntity+1)));
+
+
                         }else if (quantity<actualQntity){
                             WebElement minusbtn = parentElemnt.findElement(By.xpath("./div[2]/div[1]/button[1]"));
                             minusbtn.click();
-                            Thread.sleep(5000);
+                            // Thread.sleep(5000);
+
+                            webDriverWait.until(ExpectedConditions.textToBePresentInElement(
+                                parentElemnt.findElement(By.xpath("./div[2]/div[1]/div")),
+                                String.valueOf(actualQntity-1)));
+
+
                         }else if (quantity==actualQntity){
                             break;
                         }

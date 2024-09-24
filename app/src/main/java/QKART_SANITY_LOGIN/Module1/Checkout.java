@@ -41,6 +41,10 @@ public class Checkout {
              addBtn.click();
              Thread.sleep(3000);
 
+             WebDriverWait webDriverWait=new WebDriverWait(driver,8 );
+             webDriverWait.until(ExpectedConditions.visibilityOfElementLocated(
+                By.xpath("//div[@class='address-item not-selected MuiBox-root css-0']/div[1]")));
+
 
 
 
